@@ -56,7 +56,7 @@ func (r *donorProfileRepository) Search(ctx context.Context, bloodType, city str
 
 	query := r.db.WithContext(ctx).Model(&entity.DonorProfile{})
 	if bloodType != "" {
-		query = query.Where("blood_type = ?", bloodType)
+		query = query.Where("blood_type ILIKE ?", bloodType)
 	}
 	if city != "" {
 		query = query.Where("city ILIKE ?", "%"+city+"%")
