@@ -97,7 +97,7 @@ func TestRegisterPasswordTooShort(t *testing.T) {
 	}
 }
 
-func TestRegisterInvalidRole(t *testing.T) {
+func TestRegisterIgnoresRequestedRole(t *testing.T) {
 	repo := &fakeUserRepository{}
 	uc := NewUserUsecase(repo)
 
@@ -111,16 +111,20 @@ func TestRegisterInvalidRole(t *testing.T) {
 
 	user, err := uc.Register(req)
 
-	if !errors.Is(err, domain.ErrInvalidInput) {
-		t.Errorf("expected ErrInvalidInput, got %v", err)
+	if err != nil {
+		t.Fatalf("expected no error, got %v", err)
 	}
 
-	if user != nil {
-		t.Error("expected user to be nil")
+	if user == nil {
+		t.Fatal("expected user to be created")
 	}
 
-	if repo.createdUser != nil {
-		t.Error("user should not be created")
+	if user.Role != "user" {
+		t.Errorf("expected role to be forced to \"user\", got %q", user.Role)
+	}
+
+	if repo.createdUser == nil {
+		t.Error("user should be created")
 	}
 }
 

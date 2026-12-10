@@ -33,11 +33,6 @@ func (u *userUsecase) Register(req domain.RegisterRequest) (*entity.User, error)
 		return nil, domain.ErrInvalidInput
 	}
 
-	// TODO: check role viability
-	// if req.Role != "donor" && req.Role != "requester" {
-	// 	return nil, domain.ErrInvalidInput
-	// }
-
 	existingUser, err := u.userRepository.GetByEmail(req.Email)
 	if err == nil && existingUser != nil {
 		return nil, domain.ErrEmailExists

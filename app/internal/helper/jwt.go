@@ -19,9 +19,14 @@ type JwtCustomClaims struct {
 }
 
 func GenerateToken(user *entity.User) (string, error) {
+	var donorID uuid.UUID
+	if user.DonorProfile != nil {
+		donorID = user.DonorProfile.ID
+	}
+
 	claims := &JwtCustomClaims{
 		user.ID,
-		user.DonorProfile.ID,
+		donorID,
 		user.Email,
 		user.Role,
 		jwt.RegisteredClaims{
